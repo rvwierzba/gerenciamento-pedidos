@@ -1,0 +1,99 @@
+@model GerenciamentoPedidos.Web.Models.Order
+
+@{
+    ViewData["Title"] = $"Order Details #{Model.Id}";
+    var statuses = ViewBag.Statuses as List<string>;
+}
+
+<h2 class="mb-4">Order Details #@Model.Id</h2>
+
+<div class="row">
+    
+    <div class="col-lg-6">
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">General Information</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">Customer:</dt>
+                    <dd class="col-sm-8">@Model.CustomerName</dd>
+
+                    <dt class="col-sm-4">Order Date:</dt>
+                    <dd class="col-sm-8">@Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                    <dt class="col-sm-4">Total Value:</dt>
+                    <dd class="col-sm-8 h4 text-success">@Model.TotalValue.ToString("C2")</dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0">Update Status</h5>
+            </div>
+            <div class="card-body">
+                <p>Current Status: 
+                    <span class="badge 
+                        @(Model.Status == "Finalizado" ? "bg-success" : 
+                          Model.Status == "Processando" ? "bg-primary" : 
+                          Model.Status == "Cancelado" ? "bg-danger" : "bg-secondary") 
+                        h5">
+                        @Model.Status
+                    </span>
+                </p>
+
+                <form asp-action="UpdateStatus" method="post" class="d-flex gap-2 align-items-center">
+                    <input type="hidden" name="orderId" value="@Model.Id" />
+                    <label for="newStatus" class="form-label mb-0">New Status:</label>
+                    <select name="newStatus" id="newStatus" class="form-select w-auto">
+                        @foreach (var status in statuses)
+                        {
+                            // Não permite selecionar o status atual no dropdown
+                            if (status != Model.Status)
+                            {
+                                <option value="@status">@status</option>
+                            }
+                        }
+                    </select>
+                    <button type="submit" class="btn btn-warning">Update</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Items (@Model.Items.Count)</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm table-bordered">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Product</th>
+                            <th style="width: 80px;">Qty</th>
+                            <th style="width: 120px;">Unit Price</th>
+                            <th style="width: 120px;">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Items)
+                        {
+                            <tr>
+                                <td>@item.ProductName</td>
+                                <td>@item.Quantity</td>
+                                <td>@item.UnitPrice.ToString("C2")</td>
+                                <td>@((item.Quantity * item.UnitPrice).ToString("C2"))</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+</div>

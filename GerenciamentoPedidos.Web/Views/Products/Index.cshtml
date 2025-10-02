@@ -1,0 +1,54 @@
+@model IEnumerable<GerenciamentoPedidos.Web.Models.Product>
+
+@{
+    ViewData["Title"] = "Product Management";
+    var currentSearch = ViewData["CurrentSearch"] as string;
+}
+
+<h2 class="mb-4">Product Management</h2>
+
+<div class="d-flex justify-content-between mb-3">
+    <p>
+        <a asp-action="Create" class="btn btn-primary">Create New Product</a>
+    </p>
+    
+    <form asp-action="Index" method="get" class="d-flex gap-2">
+        <input type="text" 
+               name="search" 
+               value="@currentSearch" 
+               class="form-control" 
+               placeholder="Search by Product Name..." />
+        
+        <button class="btn btn-outline-secondary" type="submit">Search</button>
+        <a asp-action="Index" class="btn btn-outline-danger">Clear</a>
+    </form>
+</div>
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Name)</th>
+            <th>@Html.DisplayNameFor(model => model.Price)</th>
+            <th>@Html.DisplayNameFor(model => model.StockQuantity)</th>
+            <th style="width: 200px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                <td>@item.Price.ToString("C2")</td>
+                <td>
+                    <span class="badge @(item.StockQuantity < 5 ? "bg-warning" : "bg-success")">
+                        @Html.DisplayFor(modelItem => item.StockQuantity)
+                    </span>
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

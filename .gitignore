@@ -1,0 +1,62 @@
+## Build outputs
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.dll
+*.exe
+*.pdb
+*.suo
+*.user
+*.userosscache
+*.ncb
+*.aps
+*.pch
+*.vspscc
+*.vssscc
+*.bak
+*.trg
+*.log
+
+## Packages and Dependencies
+# NuGet packages
+[Pp]ackages/
+# Tools
+.tools/
+.vs/
+.vscode/
+
+## Visual Studio
+# User and local settings
+*.sln.docstates
+*.csproj.user
+*.resharper
+*.bak
+*.vs/
+*~
+*.temp
+[Tt]emp/
+
+## Logs and Caches
+*.log
+*.cache
+*.scc
+
+## Source control
+# Git specific ignore rules (e.g., if you use git inside project folders)
+.git/
+.svn/
+
+## IDE specific files
+*~
+# Rider
+.idea/
+
+# Dotnet Core
+# Generated files
+# Exclude the project files in the main folder's bin and obj
+**/[Bb]in/
+**/[Oo]bj/
+
+# Exclude NuGet package cache folder
+.nuget/
